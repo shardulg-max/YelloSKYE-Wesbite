@@ -18,3 +18,4 @@ View your app in AI Studio: https://ai.studio/apps/drive/1X2Rw_1LVBBIFJw4kt0BQD8
 2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
 3. Run the app:
    `npm run dev`
+# YelloSKYE-Wesbite
