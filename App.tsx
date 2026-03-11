@@ -12,7 +12,6 @@ import MediaAndMarketing from "./pages/MediaAndMarketing"; // Ensure you made a 
 import { AssetInspection } from "./pages/AssetInspection";
 import { ScantoBIM } from "./pages/ScantoBIM";           
 import { Possibilities } from "./pages/Possibilities";
-import { HowItWorks } from "./pages/HowItWorks";
 import { Resources } from "./pages/Resources";
 import { About } from "./pages/About";
 import { BookDemo } from "./pages/BookDemo";
@@ -26,7 +25,6 @@ const App: React.FC = () => {
           <Route path={AppRoutes.HOME} element={<Home />} />
           <Route path={AppRoutes.PLATFORM} element={<Platform />} />
           <Route path={AppRoutes.POSSIBILITIES} element={<Possibilities />} />
-          <Route path={AppRoutes.HOW_IT_WORKS} element={<HowItWorks />} />
           <Route path={AppRoutes.RESOURCES} element={<Resources />} />
           <Route path={AppRoutes.ABOUT} element={<About />} />
           <Route path={AppRoutes.BOOK_DEMO} element={<BookDemo />} />

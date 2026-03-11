@@ -20,6 +20,7 @@ import {
   Eye, 
   Map as MapIcon, 
   Mountain, 
+  Sparkles, History, Calculator, ChevronRight, AlertTriangle,
   Target, 
   Hexagon, 
   PenTool,
@@ -238,102 +239,65 @@ export const Platform: React.FC = () => {
   return (
     <div className="bg-white text-black font-sans selection:bg-[#FFF200] selection:text-black">
       
-    {/* ═══ Hero Section ═══ */}
-    <section className="pt-24 md:pt-32 lg:pt-44 pb-12 lg:pb-20 max-w-[1400px] mx-auto bg-white relative">
-      {/* Grid Background */}
-      <div className="absolute inset-0 opacity-[0.03] pointer-events-none" 
-           style={{ 
-             backgroundImage: "linear-gradient(to right, #000 1px, transparent 1px), linear-gradient(to bottom, #000 1px, transparent 1px)", 
-             backgroundSize: "80px 80px",
-             maskImage: "linear-gradient(to bottom, black 85%, transparent 100%)",
-             WebkitMaskImage: "linear-gradient(to bottom, black 85%, transparent 100%)"
-           }} />
-           
-      <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 mb-12 lg:mb-16 relative z-10 items-end px-6 lg:px-0">
-        
-        {/* LEFT COLUMN: Massive Heading & Subheading */}
-        <div className="lg:col-span-7 flex flex-col">
-          <h1 className="text-[15vw] md:text-[80px] lg:text-[130px] font-black leading-[0.75] tracking-tighter text-black m-0 p-0">
-            DEX.
-          </h1>
-          <h2 className="text-3xl md:text-4xl lg:text-4xl font-black leading-tight text-gray-900 tracking-tight mt-5 md:mt-5">
-            Ground Truth to your Desktop.
-          </h2>
-        </div>
-
-        {/* RIGHT COLUMN: Enlarged, AI-Focused Aspirational Copy */}
-        <div className="lg:col-span-5 flex flex-col lg:pb-2">
-          <p className="text-xl md:text-2xl lg:text-3xl font-medium leading-[1.4] text-gray-600 tracking-tight max-w-0.5xl">
-            Transform raw reality capture into indisputable <span className="text-black font-bold">AI-powered intelligence</span>, and command your sites from anywhere.
-          </p>
-        </div>
-
+{/* ═══ Hero Section ═══ */}
+<section className="pt-32 md:pt-40 lg:pt-48 pb-16 lg:pb-24 w-full bg-[#FAFAFA] relative font-sans border-b border-gray-100 overflow-hidden">
+  
+  {/* Premium Fade Grid Background */}
+  <div className="absolute inset-0 opacity-[0.04] pointer-events-none" 
+       style={{ 
+         backgroundImage: "linear-gradient(to right, #000 1px, transparent 1px), linear-gradient(to bottom, #000 1px, transparent 1px)", 
+         backgroundSize: "80px 80px",
+         maskImage: "linear-gradient(to bottom, black 40%, transparent 100%)",
+         WebkitMaskImage: "linear-gradient(to bottom, black 40%, transparent 100%)"
+       }} />
+       
+  <div className="max-w-[1400px] mx-auto px-6 lg:px-8">
+    
+    {/* TEXT CONTENT: Editorial Split Layout */}
+    <div className="grid lg:grid-cols-12 gap-6 lg:gap-12 mb-12 lg:mb-20 relative z-10 lg:items-end">
+      
+      {/* LEFT COLUMN: Massive Heading */}
+      <div className="lg:col-span-7 flex flex-col">
+        <h1 className="text-[clamp(56px,8vw,110px)] font-black leading-[0.95] tracking-tighter text-[#0A0A0A] m-0 p-0">
+          Command <br className="hidden md:block"/> your 
+          <span className="relative inline-block ml-3 md:ml-4 lg:mt-3">
+            {/* Signature YelloSKYE Highlight */}
+            <span className="absolute inset-y-1 md:inset-y-0 -inset-x-3 bg-[#FFF200] rounded-[16px] md:rounded-[24px] shadow-sm transform -skew-x-2"></span>
+            <span className="relative text-black px-2">site.</span>
+          </span>
+        </h1>
       </div>
 
-      {/* BOTTOM VISUAL: Sleek DEX "Snippet" Visualization */}
-      <div className="mx-6 lg:mx-0 w-full aspect-[4/3] md:aspect-[21/9] rounded-[24px] lg:rounded-[32px] overflow-hidden bg-[#0A0A0A] relative shadow-[0_30px_80px_rgba(0,0,0,0.15)] border border-gray-200 group flex items-center justify-center">
-        
-        {/* Abstract Map Canvas (Matches the polygonal look of your real platform) */}
-        <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-           <img 
-             src="https://i.ibb.co/tT2PVpTv/Screenshot-2026-02-17-at-11-41-34.png" 
-             alt="DEX Aerial Survey Snippet" 
-             className="w-[100%] h-[100%] :scale-50 transition-transform duration-[20s] ease-out"
-           />
-           <div className="absolute inset-0 bg-[#FFF200]/5 mix-blend-overlay"></div>
-        </div>
-
-        {/* FLOATING HUD 1: AI Progress Card (Top Left) */}
-        <div className="absolute top-6 left-6 md:top-8 md:left-8 bg-black/80 backdrop-blur-md border border-white/10 rounded-2xl p-4 md:p-5 shadow-2xl z-20 hidden sm:block transform -translate-x-2 group-hover:translate-x-0 transition-transform duration-700">
-          <div className="flex items-center gap-3 mb-4">
-            <div className="w-8 h-8 rounded-full bg-[#FFF200]/20 flex items-center justify-center text-[#FFF200]">
-               <Activity size={16} />
-            </div>
-            <div>
-              <div className="text-[10px] font-black uppercase tracking-widest text-gray-400">AI Progress Tracking</div>
-              <div className="text-sm font-bold text-white">Zone B • Foundation</div>
-            </div>
-          </div>
-          <div className="w-48 h-2 bg-white/10 rounded-full overflow-hidden">
-            <div className="h-full bg-[#FFF200] w-[78%] relative">
-               <div className="absolute right-0 top-0 bottom-0 w-4 bg-white/50 blur-sm"></div>
-            </div>
-          </div>
-          <div className="flex justify-between mt-2 text-xs font-bold">
-             <span className="text-gray-400">Status</span>
-             <span className="text-[#FFF200]">78% Complete</span>
-          </div>
-        </div>
-
-     
-        {/* FLOATING HUD 2: AI Detection / Telemetry (Bottom Right) */}
-        <div className="absolute bottom-6 right-6 md:bottom-8 md:right-8 bg-white text-black border border-gray-200 rounded-2xl p-4 md:p-5 shadow-2xl z-20 transform translate-y-2 group-hover:translate-y-0 transition-transform duration-700 flex items-center gap-4">
-           <div className="w-10 h-10 md:w-12 md:h-12 bg-black rounded-xl flex items-center justify-center text-[#FFF200] shrink-0">
-              <Zap size={20} fill="currentColor" />
-           </div>
-           <div>
-              <div className="flex items-center gap-2 mb-0.5">
-                 <span className="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse"></span>
-                 <div className="text-[10px] font-black uppercase tracking-widest text-gray-500">Live AI Insight</div>
-              </div>
-              <div className="text-sm font-bold text-black leading-snug">
-                 Slab deviation detected. <span className="text-gray-500 font-medium">Auto-logged.</span>
-              </div>
-           </div>
-        </div>
-
+      {/* RIGHT COLUMN: Aspirational Copy */}
+      <div className="lg:col-span-5 flex flex-col lg:pb-3">
+        <p className="text-xl md:text-[24px] font-medium leading-[1.5] text-gray-500 tracking-tight max-w-lg">
+          Turn scattered data into a live digital twin. One platform for complete project visibility.
+        </p>
       </div>
 
-      {/* Required Animation for the scanline */}
-      <style>{`
-        @keyframes scanline {
-          0% { top: 0%; opacity: 0; }
-          10% { opacity: 1; }
-          90% { opacity: 1; }
-          100% { top: 100%; opacity: 0; }
-        }
-      `}</style>
-    </section>
+    </div>
+
+    {/* BOTTOM VISUAL: Premium Hardware-Style Image Container */}
+    <div className="relative z-10 w-full aspect-[4/3] md:aspect-[21/9] bg-[#080808] rounded-3xl lg:rounded-[40px] shadow-[0_40px_100px_rgba(0,0,0,0.15)] ring-1 ring-black/5 overflow-hidden group">
+      
+      {/* Ambient Backlight inside the container */}
+      <div className="absolute inset-0 bg-gradient-to-tr from-[#FFF200]/10 via-transparent to-transparent opacity-50 z-0"></div>
+
+      {/* The Image Element */}
+      <img 
+        src="https://i.ibb.co/tT2PVpTv/Screenshot-2026-02-17-at-11-41-34.png" 
+        alt="DEX Aerial Survey Snippet" 
+        className="absolute inset-0 w-full h-full object-cover scale-[1.02] group-hover:scale-105 transition-transform duration-[15s] ease-out z-10 opacity-90"
+      />
+      
+      {/* Inner Glare / Glass Edge Overlay (Gives it that premium Apple-display feel) */}
+      <div className="absolute inset-0 rounded-3xl lg:rounded-[40px] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.15)] pointer-events-none z-20"></div>
+      
+    </div>   
+
+  </div>
+</section>  
+
     {/* ════════════════════════════════════════
           THE TRUST BAR
       ════════════════════════════════════════ */}
@@ -469,112 +433,161 @@ export const Platform: React.FC = () => {
           </div>
         </div>
       </section>
-{/* ═══ THE INTELLIGENCE INTERFACE: TACTILE PROOF ═══ */}
-      <section className="relative py-32 bg-white overflow-hidden font-sans border-gray-100">
-        {/* AESTHETIC GRID BACKGROUND */}
-        <div 
-          className="absolute inset-0 opacity-[0.03] pointer-events-none" 
-          style={{ 
-            backgroundImage: "linear-gradient(to right, #000 1px, transparent 1px), linear-gradient(to bottom, #000 1px, transparent 1px)", 
-            backgroundSize: "80px 80px",
-            maskImage: "linear-gradient(to bottom, transparent 0%, black 15%, black 90%, transparent 100%)",
-            WebkitMaskImage: "linear-gradient(to bottom, transparent 0%, black 15%, black 90%, transparent 100%)"
-          }} 
-        />
 
-        <div className="max-w-[1450px] mx-auto px-6 relative z-10">
-          <div className="flex flex-col lg:flex-row justify-between items-end mb-24 gap-8">
-            <div className="max-w-2xl">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-gray-200 bg-gray-50 text-[10px] font-black uppercase tracking-[0.2em] text-gray-500 mb-6">
-                Executive View
-              </div>
-              <h2 className="text-[clamp(36px,5vw,64px)] font-black tracking-tighter leading-[1.05] text-black">
-                Unified intelligence for <br />
-                <span className="relative inline-block">
-                <span className="absolute inset-y-1 -inset-x-2 bg-[#FFF200] rounded-lg"></span>
-                <span className="relative px-2">Complex<br /></span>
-              </span>
-                <span className="text-black">  project </span>
-                <span className="relative">environments.</span>
-              </h2>
-            </div>
-            
 
-          </div>
+{/* ====================== DEX CORE CAPABILITIES (BENTO BOX) ====================== */}
+    <section className="relative w-full bg-[#FAFAFA] py-24 lg:py-32 font-sans overflow-hidden border-b border-gray-100">
+      
+      {/* Subtle Background Grid */}
+      <div className="absolute inset-0 opacity-[0.03] pointer-events-none" 
+            style={{ 
+              backgroundImage: "linear-gradient(to right, #000 1px, transparent 1px), linear-gradient(to bottom, #000 1px, transparent 1px)", 
+              backgroundSize: "64px 64px",
+              maskImage: "radial-gradient(ellipse at center, black 40%, transparent 80%)",
+              WebkitMaskImage: "radial-gradient(ellipse at center, black 40%, transparent 80%)"
+            }} 
+      />
 
-          <div className="relative group">
-            {/* MAIN DASHBOARD CONTAINER */}
-            <div className="relative z-20 rounded-[48px] border-[8px] border-white shadow-[0_50px_100px_rgba(0,0,0,0.12)] overflow-hidden bg-gray-50 aspect-[16/9] lg:aspect-[21/9]">
-              <img 
-                src="https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?w=1800&q=80" 
-                className="w-full h-full object-cover grayscale opacity-80" 
-                alt="DEX Dashboard Base" 
-              />
-              <div className="absolute inset-0 bg-black/10" />
-            </div>
-
-            {/* FLOATING INTELLIGENCE CARDS (The "Exploding UI") */}
-            
-            {/* Card 1: AI Progress */}
-            <div className="absolute -top-12 -left-6 z-30 w-72 p-6 rounded-3xl bg-black text-white shadow-2xl border border-white/10 hidden xl:block transition-transform duration-700 group-hover:-translate-y-4">
-              <div className="flex items-center gap-3 mb-4">
-                <Activity size={20} className="text-[#FFF200]" />
-                <span className="text-[10px] font-black uppercase tracking-widest text-[#FFF200]">AI Extraction</span>
-              </div>
-              <p className="text-sm font-medium text-gray-400 mb-1">Slab Casting Progress</p>
-              <div className="text-4xl font-black mb-3">84.2%</div>
-              <div className="h-1 w-full bg-white/10 rounded-full overflow-hidden">
-                <div className="h-full bg-[#FFF200] w-[84%]" />
-              </div>
-            </div>
-
-            {/* Card 2: Risk Detection */}
-            <div className="absolute -bottom-12 -right-6 z-30 w-80 p-6 rounded-3xl bg-white border border-gray-100 shadow-2xl hidden xl:block transition-transform duration-700 group-hover:translate-y-4">
-              <div className="flex items-center gap-3 mb-4">
-                <ShieldCheck size={20} className="text-red-500" />
-                <span className="text-[10px] font-black uppercase tracking-widest text-red-500">Auto-Deviation Alert</span>
-              </div>
-              <h4 className="text-lg font-black text-black leading-tight mb-2">Column Alignment Drift</h4>
-              <p className="text-xs text-gray-500 leading-relaxed">
-                Millimeter-level deviation detected in Sector 4. Immediate review suggested before concrete pour.
-              </p>
-            </div>
-
-            {/* Card 3: Financial ROI */}
-            <div className="absolute top-1/2 -right-12 -translate-y-1/2 z-30 w-64 p-6 rounded-3xl bg-white border border-gray-100 shadow-2xl hidden xl:block transition-transform duration-700 group-hover:translate-x-4">
-               <div className="flex items-center gap-3 mb-4">
-                <Zap size={20} className="text-[#FFF200]" fill="currentColor" />
-                <span className="text-[10px] font-black uppercase tracking-widest text-black">Audit Ready</span>
-              </div>
-              <div className="text-xs font-bold text-gray-400 uppercase tracking-widest mb-1">Visual Proof Score</div>
-              <div className="text-3xl font-black text-black tracking-tighter">100/100</div>
-              <p className="text-[10px] text-green-500 font-bold mt-2">✓ Disputed claims eliminated.</p>
-            </div>
+      <div className="relative z-10 max-w-[1400px] mx-auto px-6 lg:px-8">
+        
+        {/* Section Header */}
+        <div className="flex flex-col items-center text-center mb-16 lg:mb-20">
+          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-gray-200 bg-white text-[10px] font-black uppercase tracking-[0.2em] text-gray-500 mb-6 shadow-sm">
+            <Sparkles size={12} className="text-[#FFF200] fill-[#FFF200]" /> 
+            The DEX Engine
           </div>
           
-          {/* FEATURE SUB-GRID */}
-          <div className="grid md:grid-cols-3 gap-12 mt-32 border-gray-100 pt-16">
-            <div>
-              <h4 className="text-xl font-black text-black mb-4">Millimeter Accuracy</h4>
-              <p className="text-gray-500 font-medium leading-relaxed">
-                DEX uses drone telemetry and laser scans to create a digital twin that is geometrically identical to the physical site.
+          <h2 className="text-[clamp(40px,5vw,60px)] font-black tracking-tighter text-[#0A0A0A] leading-[1.05] mb-6">
+            One platform. <br className="hidden sm:block" />
+            <span className="relative inline-block mt-2">
+              <span className="absolute inset-y-1 -inset-x-3 bg-[#FFF200] rounded-xl shadow-sm transform -skew-x-2"></span>
+              <span className="relative px-2 text-black">Absolute command.</span>
+            </span>
+          </h2>
+          
+          <p className="text-[18px] md:text-[20px] text-gray-600 font-medium leading-relaxed max-w-2xl">
+            DEX ingests millions of data points from drones, cameras, and schedules to create a living, breathable digital twin of your project.
+          </p>
+        </div>
+
+        {/* Bento Box Grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8">
+          
+          {/* CARD 1: 4D Timeline (Large Left) */}
+          <div className="lg:col-span-7 relative bg-[#0A0A0A] rounded-3xl lg:rounded-[40px] p-8 lg:p-12 overflow-hidden group shadow-[0_20px_40px_rgba(0,0,0,0.08)] ring-1 ring-black/5 flex flex-col justify-between min-h-[500px]">
+            {/* Background Image / Map Placeholder */}
+            <div className="absolute inset-0 opacity-40 group-hover:opacity-50 transition-opacity duration-700">
+              <img src="https://i.ibb.co/HDGVjy6S/Screenshot-2026-02-19-at-22-12-29.png" alt="Site Map" className="w-full h-full object-cover" />
+            </div>
+            
+            {/* Content Top */}
+            <div className="relative z-10 max-w-md">
+              <div className="w-12 h-12 bg-white/10 backdrop-blur-md rounded-2xl flex items-center justify-center text-white mb-6 border border-white/10">
+                <History size={24} />
+              </div>
+              <h3 className="text-3xl font-black text-white mb-4 tracking-tight">Visual Time Travel</h3>
+              <p className="text-gray-400 font-medium text-lg leading-relaxed">
+                Scroll back in time to any date. Compare exact site conditions week-over-week to eliminate contractor disputes instantly.
               </p>
             </div>
-            <div>
-              <h4 className="text-xl font-black text-black mb-4">Indisputable Proof</h4>
-              <p className="text-gray-500 font-medium leading-relaxed">
-                Time-linked visual data for every invoice. If a subcontractor says they are finished, DEX shows you if they are actually done.
-              </p>
-            </div>
-            <div>
-              <h4 className="text-xl font-black text-black mb-4">Executive Sync</h4>
-              <p className="text-gray-500 font-medium leading-relaxed">
-                One dashboard for the site manager, architect, and developer. Everyone looking at the same reality at the same time.
-              </p>
+
+            {/* Mock UI: Timeline Slider at Bottom */}
+            <div className="relative z-10 mt-12 bg-black/60 backdrop-blur-xl border border-white/10 rounded-2xl p-4 shadow-2xl transform group-hover:-translate-y-2 transition-transform duration-500">
+              <div className="flex items-center justify-between text-xs font-bold text-gray-400 uppercase tracking-widest mb-3 px-2">
+                <span>April 12</span>
+                <span className="text-[#FFF200]">Today</span>
+              </div>
+              <div className="relative w-full h-2 bg-white/20 rounded-full flex items-center">
+                <div className="absolute left-0 h-full w-[85%] bg-[#FFF200] rounded-full"></div>
+                <div className="absolute left-[85%] w-5 h-5 bg-white rounded-full shadow-lg border-2 border-[#FFF200] -translate-x-1/2 cursor-pointer flex items-center justify-center">
+                  <div className="w-1.5 h-1.5 bg-black rounded-full"></div>
+                </div>
+              </div>
+              <div className="flex justify-center mt-4">
+                <button className="flex items-center gap-2 text-white text-xs font-bold bg-white/10 hover:bg-white/20 px-4 py-2 rounded-full transition-colors">
+                  <Play size={12} fill="currentColor" /> Play Progression
+                </button>
+              </div>
             </div>
           </div>
+
+          {/* RIGHT COLUMN (Stacked Cards) */}
+          <div className="lg:col-span-5 flex flex-col gap-6 lg:gap-8">
+            
+            {/* CARD 2: BIM Overlay (Top Right) */}
+            <div className="relative flex-1 bg-white rounded-3xl lg:rounded-[40px] p-8 lg:p-10 overflow-hidden group shadow-[0_20px_40px_rgba(0,0,0,0.04)] ring-1 ring-black/5 flex flex-col justify-between">
+              <div className="relative z-10">
+                <div className="w-12 h-12 bg-gray-50 rounded-2xl flex items-center justify-center text-black mb-6 border border-gray-100 group-hover:bg-[#FFF200] transition-colors">
+                  <Layers size={24} />
+                </div>
+                <h3 className="text-2xl font-black text-black mb-3 tracking-tight">Design vs. Reality</h3>
+                <p className="text-gray-500 font-medium leading-relaxed">
+                  Overlay Navisworks or Revit models directly onto as-built scans to catch clashes before concrete cures.
+                </p>
+              </div>
+
+              {/* Mock UI: Split Screen Concept */}
+              <div className="mt-8 relative h-32 rounded-2xl overflow-hidden border border-gray-200 bg-gray-50 flex items-center shadow-inner">
+                {/* Left Side: Reality */}
+                <div className="w-1/2 h-full relative border-r-2 border-[#FFF200] z-10">
+                  <img src="https://i.ibb.co/HDGVjy6S/Screenshot-2026-02-19-at-22-12-29.png" className="w-full h-full object-cover" alt="Reality" />
+                  <div className="absolute top-2 left-2 bg-black/70 backdrop-blur-sm text-white text-[9px] font-bold px-2 py-1 rounded uppercase tracking-wider">Reality</div>
+                </div>
+                {/* Right Side: BIM Wireframe (Simulated) */}
+                <div className="w-1/2 h-full relative bg-[#111] overflow-hidden">
+                  <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.1)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.1)_1px,transparent_1px)] bg-[size:10px_10px]" style={{ transform: 'perspective(500px) rotateX(60deg) translateY(-50px) scale(2)' }}></div>
+                  <div className="absolute top-2 right-2 bg-blue-500 text-white text-[9px] font-bold px-2 py-1 rounded uppercase tracking-wider">BIM Model</div>
+                </div>
+                {/* Slider Handle */}
+                <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-8 h-8 bg-white rounded-full shadow-xl flex items-center justify-center z-20 cursor-pointer text-gray-400">
+                  <span className="text-[10px] tracking-tighter">||</span>
+                </div>
+              </div>
+            </div>
+
+            {/* CARD 3: AI Extraction (Bottom Right) */}
+            <div className="relative flex-1 bg-gradient-to-br from-white to-gray-50 rounded-3xl lg:rounded-[40px] p-8 lg:p-10 overflow-hidden group shadow-[0_20px_40px_rgba(0,0,0,0.04)] ring-1 ring-black/5 flex flex-col justify-between">
+              <div className="relative z-10">
+                <div className="flex items-start justify-between mb-6">
+                  <div className="w-12 h-12 bg-gray-50 rounded-2xl flex items-center justify-center text-black border border-gray-100 group-hover:bg-[#FFF200] transition-colors">
+                    <Calculator size={24} />
+                  </div>
+                  <div className="flex items-center gap-1.5 bg-red-50 text-red-600 px-3 py-1.5 rounded-full text-[10px] font-bold uppercase tracking-widest border border-red-100">
+                    <AlertTriangle size={12} /> Auto-Alert
+                  </div>
+                </div>
+                <h3 className="text-2xl font-black text-black mb-3 tracking-tight">Automated Extraction</h3>
+                <p className="text-gray-500 font-medium leading-relaxed">
+                  Stop manual counting. DEX instantly generates quantities for earthwork, slab casting, and facade progress.
+                </p>
+              </div>
+
+              {/* Mock UI: Extraction Metrics */}
+              <div className="mt-8 flex flex-col gap-3">
+                <div className="bg-white p-4 rounded-xl shadow-sm border border-gray-100 flex items-center justify-between group-hover:-translate-y-1 transition-transform">
+                  <div>
+                    <div className="text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-0.5">Slab 4 Casting</div>
+                    <div className="text-lg font-black text-black">84.2% Complete</div>
+                  </div>
+                  <div className="w-10 h-10 rounded-full border-4 border-gray-100 border-t-green-500 border-r-green-500 flex items-center justify-center transform -rotate-45"></div>
+                </div>
+                <div className="bg-white p-4 rounded-xl shadow-sm border border-gray-100 flex items-center justify-between group-hover:-translate-y-1 transition-transform delay-75">
+                  <div>
+                    <div className="text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-0.5">Excavation Volume</div>
+                    <div className="text-lg font-black text-black">12,450 m³</div>
+                  </div>
+                  <ChevronRight size={20} className="text-gray-300" />
+                </div>
+              </div>
+            </div>
+
+          </div>
         </div>
-      </section>
+
+      </div>
+    </section>
+
+
       {/* ═══ STAKEHOLDER ROI: THE TARGETED PERSUASION ═══ */}
       <section className="relative py-32 bg-white overflow-hidden font-sans border-gray-100">
         {/* AESTHETIC GRID BACKGROUND */}
@@ -669,15 +682,7 @@ export const Platform: React.FC = () => {
             ))}
           </div>
 
-          <div className="mt-20 text-center">
-            <button className="inline-flex items-center gap-4 group">
-              <span className="text-sm font-black uppercase tracking-[0.2em] text-black group-hover:text-gray-600 transition-colors">See all user possibilities</span>
-              <div className="w-12 h-12 rounded-full border border-black flex items-center justify-center group-hover:bg-black group-hover:text-[#FFF200] transition-all">
-                <ArrowRight size={20} />
-              </div>
-            </button>
           </div>
-        </div>
       </section>
       {/* ═══ FEATURE BENTO: THE INTELLIGENCE MODULES ═══ */}
       <section className="relative py-32 bg-white overflow-hidden font-sans border-gray-100">
@@ -899,22 +904,8 @@ export const Platform: React.FC = () => {
             ))}
           </div>
 
-          <div className="mt-20 p-8 rounded-[32px] bg-black text-white flex flex-col md:flex-row items-center justify-between gap-8 border border-white/10 relative overflow-hidden">
-             <div className="absolute top-0 right-0 w-64 h-64 bg-[#FFF200] blur-[100px] opacity-10 pointer-events-none" />
-             <div className="flex items-center gap-6 relative z-10">
-                <div className="w-16 h-16 rounded-2xl bg-[#FFF200] flex items-center justify-center text-black shadow-lg shadow-[#FFF200]/20 shrink-0">
-                   <Zap size={32} fill="currentColor" />
-                </div>
-                <div>
-                   <h4 className="text-xl font-black tracking-tight">Ready to digitize your site?</h4>
-                   <p className="text-gray-400 text-sm font-medium">Average setup time is less than 48 hours.</p>
-                </div>
-             </div>
-             <button className="px-8 py-4 bg-white text-black font-black uppercase text-[11px] tracking-[0.2em] rounded-xl hover:bg-[#FFF200] transition-colors whitespace-nowrap relative z-10">
-                Get Started Now
-             </button>
+          
           </div>
-        </div>
       </section>
 
 {/* ====================== THE EXECUTIVE GATEWAY (FORM) ====================== */}

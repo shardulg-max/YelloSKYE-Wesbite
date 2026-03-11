@@ -1,9 +1,10 @@
 import { Link } from "react-router-dom";
 import React, { useState, useEffect } from "react";
 import { 
-  LayoutDashboard, FileCheck, Radar, Users, Check, Scan, History, Video, 
-  Rotate3D, Satellite, Layers, BarChart3, Twitter, Linkedin, Youtube, Play,
-  Instagram, MapPin, Mail, Globe, Sparkles, AlertTriangle, Clock, Search, Bell
+  FileCheck, Radar, Check, Scan, History, Video, Zap, MessageSquare, CheckCircle2, BrainCircuit, ScanSearch, FileWarning,
+  Rotate3D, Satellite, Layers, BarChart3, Twitter, Linkedin, Youtube, Play, Search, Bell, Plus, LayoutDashboard, Map, Box, AlertTriangle, 
+  FileText, Settings, Users, ChevronDown, ArrowRight, Activity, ShieldCheck, Image as ImageIcon,
+  Instagram, MapPin, Mail, Globe, Sparkles, Clock,
 } from "lucide-react";
 
 // ─── SECTION OBSERVER ────────────────────────────────────────────────────────
@@ -145,102 +146,69 @@ export const Home: React.FC = () => {
       
       <SectionObserver />
 
-    {/* Hero Section */}
-<section className="bg-white pt-24 md:pt-32 lg:pt-44 pb-12 lg:pb-20 overflow-hidden relative font-sans">
+
+{/* ====================== HERO SECTION ====================== */}
+<section className="relative w-full h-screen min-h-[700px] bg-white flex flex-col justify-end overflow-hidden font-sans border-gray-100">
   
-  {/* Subtle Grid Background */}
-  <div className="absolute inset-0 opacity-[0.03] pointer-events-none" 
-        style={{ 
-          backgroundImage: "linear-gradient(to right, #000 1px, transparent 1px), linear-gradient(to bottom, #000 1px, transparent 1px)", 
-          backgroundSize: "80px 80px",
-          maskImage: "linear-gradient(to bottom, black 85%, transparent 100%)",
-          WebkitMaskImage: "linear-gradient(to bottom, black 85%, transparent 100%)"
-        }} />
-  
-  {/* CHANGED: items-center is now items-stretch to match column heights exactly */}
-  <div className="max-w-[1450px] mx-auto px-5 md:px-8 grid lg:grid-cols-12 gap-12 lg:gap-8 items-stretch relative z-10">
+  {/* 1. Full-Bleed Background Video with Refined Light Overlay */}
+  <div className="absolute inset-0 w-full h-full z-0 bg-gray-50">
+    <video 
+      autoPlay 
+      loop 
+      muted 
+      playsInline
+      className="w-full h-full object-cover"
+      poster="" 
+    >
+      {/* Insert your actual background video source here */}
+      {/* <source src="/your-cinematic-site-flyover.mp4" type="video/mp4" /> */}
+    </video>
     
-    {/* LEFT SIDE: Content (5 Columns) */}
-    {/* CHANGED: justify-center is now justify-between. Added py-2 for perfect visual alignment. */}
-    <div className="lg:col-span-5 flex flex-col justify-between z-30 pt-4 md:pt-0 relative py-2">
+    {/* Premium Light Gradient Overlay - Seamless transition to pure white at the bottom */}
+    <div className="absolute inset-x-0 bottom-0 h-[65%] bg-gradient-to-t from-white via-white/70 to-transparent pointer-events-none"></div>
+  </div>
+
+  {/* 2. Bottom-Anchored Content Wrapper */}
+  <div className="w-full max-w-[1500px] mx-auto px-6 md:px-10 pb-12 md:pb-16 relative z-10">
+    
+    <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-10">
       
-      {/* TOP BLOCK: Wraps the Heading, Paragraph, and CTA so they stay together at the top */}
-      <div>
-        {/* Headline */}
-        <h1 className="text-[clamp(50px,7.5vw,90px)] font-black tracking-tighter leading-[0.95] text-black mb-6 md:mb-8 animate-in fade-in slide-in-from-bottom-6 duration-1000">
-          Your Site,<br/>
-          <span className="relative inline-block mt-2">
-            {/* Tighter Yellow Highlight */}
-            <span className="absolute inset-y-0 -inset-x-2 md:-inset-x-3 bg-[#FFF200] rounded-xl shadow-sm transform -skew-x-2"></span>
-            <span className="relative px-2 md:px-3 text-black">In Sight.</span>
+      {/* LEFT SIDE: Copy */}
+      <div className="max-w-4xl">
+        {/* Title - Perfectly aligned inline highlight with premium padding and border-radius */}
+        <h1 className="text-[clamp(44px,5.5vw,76px)] font-black tracking-tight text-[#0A0A0A] mb-5 leading-[1.1] flex flex-wrap items-center gap-x-3 gap-y-2 animate-in fade-in slide-in-from-bottom-6 duration-1000">
+          <span>Your site,</span>
+          <span className="inline-flex items-center justify-center px-4 py-1.5 bg-[#FFF200] rounded-[14px] text-black shadow-sm ring-1 ring-black/5">
+            in sight.
           </span>
         </h1>
-
-        {/* Subheadline */}
-        <p className="text-lg md:text-[21px] text-gray-500 font-medium mb-8 max-w-[540px] leading-relaxed text-balance animate-in fade-in slide-in-from-bottom-6 duration-1000 delay-200">
-          <span className="block">We unify reality capture and AI to automatically track progress, eliminate costly blind spots, and give you absolute confidence in every decision.</span>
+        
+        {/* Subtitle - Deeper contrast, tighter tracking for a high-end editorial feel */}
+        <p className="text-[19px] md:text-[21px] text-gray-800 font-medium leading-relaxed max-w-2xl tracking-tight animate-in fade-in slide-in-from-bottom-6 duration-1000 delay-200">
+          Know exactly what's happening on your site with AI-powered reality capture.
         </p>
-
-        {/* CTA Area */}
-        <div className="flex flex-col sm:flex-row sm:items-center gap-4 mb-12 lg:mb-8 animate-in fade-in slide-in-from-bottom-6 duration-1000 delay-300">
-          <button className="w-full sm:w-auto px-8 py-4 lg:py-4 lg:px-10 rounded-xl lg:rounded-2xl bg-black text-white font-black text-[15px] lg:text-[16px] shadow-[0_10px_30px_rgba(0,0,0,0.15)] flex items-center justify-center gap-3 group transition-all transform hover:-translate-y-0.5 active:translate-y-0">
-            Book a Free Demo
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" className="group-hover:translate-x-1 transition-transform"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-          </button>
-          <div className="text-[11px] font-black text-gray-400 leading-relaxed border-l-2 border-gray-100 pl-5 hidden sm:block">
-            Experience site intelligence.<br/>
-            Built for how you actually work.
-          </div>
-        </div>
       </div>
 
-      {/* BOTTOM BLOCK: Micro-HUD Stats anchored perfectly to the bottom */}
-      <div className="grid grid-cols-2 gap-x-6 gap-y-4 pt-0 w-fit animate-in fade-in duration-1000 delay-500">
-        <div className="flex items-center gap-3">
-          <div className="w-1.5 h-1.5 bg-[#FFF200] shadow-[0_0_8px_#FFF200] shrink-0"></div>
-          <span className="font-mono text-[10px] sm:text-[11px] text-gray-400 uppercase tracking-[0.15em] font-bold whitespace-nowrap">AI Auto-Progress Tracking</span>
-        </div>
-        <div className="flex items-center gap-3">
-          <div className="w-1.5 h-1.5 bg-[#FFF200] shadow-[0_0_8px_#FFF200] shrink-0"></div>
-          <span className="font-mono text-[10px] sm:text-[11px] text-gray-400 uppercase tracking-[0.15em] font-bold whitespace-nowrap">Predictive Deviation Alerts</span>
-        </div>
-        <div className="flex items-center gap-3">
-          <div className="w-1.5 h-1.5 bg-[#FFF200] shadow-[0_0_8px_#FFF200] shrink-0"></div>
-          <span className="font-mono text-[10px] sm:text-[11px] text-gray-400 uppercase tracking-[0.15em] font-bold whitespace-nowrap">Survey-Grade Precision</span>
-        </div>
-        <div className="flex items-center gap-3">
-          <div className="w-1.5 h-1.5 bg-[#FFF200] shadow-[0_0_8px_#FFF200] shrink-0"></div>
-          <span className="font-mono text-[10px] sm:text-[11px] text-gray-400 uppercase tracking-[0.15em] font-bold whitespace-nowrap">Unified Visual Reality</span>
-        </div>
+      {/* RIGHT SIDE: Call to Action Buttons */}
+      <div className="flex flex-col sm:flex-row items-center gap-4 shrink-0 animate-in fade-in slide-in-from-bottom-6 duration-1000 delay-300">
+        
+        {/* Primary CTA - Deep black, diffused shadow, hover lift, embedded icon */}
+        <button className="group flex items-center justify-center gap-2.5 w-full sm:w-auto px-8 py-4 rounded-full bg-[#0A0A0A] text-white font-bold text-[15px] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_12px_24px_rgba(0,0,0,0.15)] ring-1 ring-black/5">
+          Book a demo
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" className="transition-transform duration-300 group-hover:translate-x-1"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </button>
+        
+        {/* Secondary CTA - Glassmorphism base, crisp border, subtle hover state */}
+        <button className="flex items-center justify-center w-full sm:w-auto px-8 py-4 rounded-full bg-white/70 backdrop-blur-md border border-gray-200/80 text-gray-900 font-bold text-[15px] transition-all duration-300 hover:bg-white hover:border-gray-300 hover:shadow-sm">
+          Explore platform
+        </button>
+        
       </div>
-    </div>
 
-    {/* ═══ RIGHT COLUMN: Visual Container ═══ */}
-        <div className="lg:col-span-7 relative mt-12 lg:mt-0 z-10 h-full">
-          
-          {/* Nested Masks for a true, tight aesthetic fade into the background */}
-          <div className="relative w-full lg:w-[110%] h-full group"
-               style={{
-                 // Fades the right edge (Starts fading at 92% of the width)
-                 WebkitMaskImage: 'linear-gradient(to right, black 92%, transparent 100%)',
-                 maskImage: 'linear-gradient(to right, black 92%, transparent 100%)'
-               }}>
-            <div className="w-full h-full"
-                 style={{
-                   // Fades the bottom edge (Starts fading at 90% of the height)
-                   WebkitMaskImage: 'linear-gradient(to bottom, black 90%, transparent 100%)',
-                   maskImage: 'linear-gradient(to bottom, black 90%, transparent 100%)'
-                 }}>
-                 
-              <HeroImageCarousel />
-              
-            </div>
-          </div>
-          
-      
     </div>
   </div>
 </section>
+
       {/* ====================== TRUST BAND ====================== */}
       <section className="bg-white relative z-30 pt-6 pb-12 lg:pb-16  border-gray-100/50">
         <p className="text-center text-[10px] lg:text-[11px] font-black uppercase tracking-[0.5em] text-gray-400 mb-8">
@@ -304,11 +272,6 @@ export const Home: React.FC = () => {
             
             {/* Left Side: Editorial Typography */}
             <div className="lg:col-span-5 pr-0 lg:pr-8">
-              {/* Replaced the ugly pill with a sleek, premium eyebrow */}
-              <div className="text-[11px] font-black uppercase tracking-[0.2em] text-gray-400 mb-6 flex items-center gap-3">
-                <span className="w-8 h-[2px] bg-[#FFF200]"></span>
-                The YelloSKYE Standard
-              </div>
               
               <h2 className="text-[clamp(44px,5.5vw,72px)] font-black tracking-tighter leading-[1.05] text-black">
                 Eliminate doubt. <br />
@@ -402,6 +365,131 @@ export const Home: React.FC = () => {
           
         </div>
       </section>
+
+      {/* ====================== AGENTS / INTELLIGENCE (YELLOW MODE) ====================== */}
+    <section className="relative bg-white pt-32 pb-0 overflow-hidden font-sans border-gray-100">
+      
+      {/* 1. CENTERED HEADER */}
+      <div className="relative z-20 max-w-4xl mx-auto px-6 text-center mb-16">
+        <h2 className="text-[clamp(40px,6vw,64px)] font-black tracking-tighter text-[#0A0A0A] leading-[1.05] mb-6">
+          A new era of construction,<br/>
+          <span className="text-gray-400">with </span>
+          <span className="relative inline-block">
+            <span className="absolute inset-y-1 -inset-x-2 bg-[#FFF200] rounded-xl shadow-sm transform -skew-x-2"></span>
+            <span className="relative px-2 text-black">Autonomous Agents.</span>
+          </span>
+        </h2>
+        
+        <p className="text-xl text-gray-600 font-medium leading-relaxed max-w-2xl mx-auto mb-8">
+          Meet Kumar. He's a team of four specialized AI agents that continuously turn your raw site data into reports, statuses, and next steps.
+        </p>
+        
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <button className="px-8 py-3.5 rounded-full bg-[#0A0A0A] text-white font-bold text-[15px] transition-transform hover:-translate-y-0.5 shadow-lg flex items-center gap-2">
+            Deploy your agents <ArrowRight size={16} />
+          </button>
+        </div>
+      </div>
+
+      {/* 2. THE MASSIVE GRADIENT & AGENTS GRID */}
+      <div className="relative w-full max-w-[1400px] mx-auto px-6 z-10">
+        
+        <div className="relative w-full rounded-t-[48px] overflow-hidden bg-gradient-to-b from-yellow-50 via-orange-100/40 to-orange-200/40 border-t border-x border-white/50 shadow-[0_-20px_80px_rgba(255,200,0,0.07)] pt-12 lg:pt-24 px-6 lg:px-12">
+          
+          {/* Subtle noise texture */}
+          <div className="absolute inset-0 opacity-[0.15] mix-blend-overlay pointer-events-none" style={{ backgroundImage: "url('https://www.transparenttextures.com/patterns/stardust.png')" }}></div>
+
+          <div className="grid lg:grid-cols-12 gap-8 items-end relative z-10">
+            
+            {/* LEFT COLUMN: Operations Agents */}
+            <div className="lg:col-span-4 flex flex-col gap-6 pb-12">
+              
+              {/* Progress Agent */}
+              <div className="bg-white/80 backdrop-blur-xl border border-white rounded-[24px] p-6 shadow-xl transform transition-transform hover:-translate-y-1">
+                <div className="flex items-center gap-3 mb-3">
+                  <div className="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center border border-blue-100">
+                    <Activity size={20} />
+                  </div>
+                  <h3 className="text-lg font-black text-black">Progress Agent</h3>
+                </div>
+                <p className="text-sm font-medium text-gray-600 leading-relaxed">
+                  Tracks how each site is moving versus plan and keeps every project in red/amber/green status at a glance.
+                </p>
+              </div>
+
+              {/* Quality Agent */}
+              <div className="bg-white/80 backdrop-blur-xl border border-white rounded-[24px] p-6 shadow-xl transform transition-transform hover:-translate-y-1">
+                <div className="flex items-center gap-3 mb-3">
+                  <div className="w-10 h-10 rounded-xl bg-red-50 text-red-600 flex items-center justify-center border border-red-100">
+                    <ShieldCheck size={20} />
+                  </div>
+                  <h3 className="text-lg font-black text-black">Quality Agent</h3>
+                </div>
+                <p className="text-sm font-medium text-gray-600 leading-relaxed">
+                  Checks built work against drawings and standards, flagging likely non-compliance or missed items early.
+                </p>
+              </div>
+
+            </div>
+
+            {/* CENTER COLUMN: Kumar Portrait */}
+            <div className="lg:col-span-4 flex justify-center relative h-[400px] lg:h-[500px]">
+               <img 
+                 src="https://i.ibb.co/q3b02GKc/Kumar.png" 
+                 alt="Kumar - AI Agent" 
+                 className="absolute bottom-0 w-[120%] max-w-[500px] object-cover object-bottom transition-transform duration-1000 hover:scale-105"
+                 style={{
+                   WebkitMaskImage: 'linear-gradient(to bottom, black 80%, transparent 100%)',
+                   maskImage: 'linear-gradient(to bottom, black 80%, transparent 100%)'
+                 }}
+               />
+               
+               {/* Live Status Badge overlaying the image */}
+               <div className="absolute bottom-10 bg-black/80 backdrop-blur-md border border-white/10 rounded-full px-5 py-2.5 flex items-center gap-3 shadow-2xl">
+                 <div className="relative flex h-2.5 w-2.5">
+                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+                   <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-green-500"></span>
+                 </div>
+                 <span className="text-[10px] font-mono text-white uppercase tracking-widest">4 Agents Active</span>
+               </div>
+            </div>
+
+            {/* RIGHT COLUMN: Output Agents */}
+            <div className="lg:col-span-4 flex flex-col gap-6 pb-12">
+              
+              {/* Billing Agent */}
+              <div className="bg-white/80 backdrop-blur-xl border border-white rounded-[24px] p-6 shadow-xl transform transition-transform hover:-translate-y-1">
+                <div className="flex items-center gap-3 mb-3">
+                  <div className="w-10 h-10 rounded-xl bg-yellow-50 text-yellow-600 flex items-center justify-center border border-yellow-100">
+                    <FileText size={20} />
+                  </div>
+                  <h3 className="text-lg font-black text-black">Billing Agent</h3>
+                </div>
+                <p className="text-sm font-medium text-gray-600 leading-relaxed">
+                  Automatically creates clear, audit-ready progress and billing reports from site data exactly on schedule.
+                </p>
+              </div>
+
+              {/* Content Agent */}
+              <div className="bg-white/80 backdrop-blur-xl border border-white rounded-[24px] p-6 shadow-xl transform transition-transform hover:-translate-y-1">
+                <div className="flex items-center gap-3 mb-3">
+                  <div className="w-10 h-10 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center border border-purple-100">
+                    <ImageIcon size={20} />
+                  </div>
+                  <h3 className="text-lg font-black text-black">Content Agent</h3>
+                </div>
+                <p className="text-sm font-medium text-gray-600 leading-relaxed">
+                  Pulls the right images and numbers into ready-to-send update decks and emails for project stakeholders.
+                </p>
+              </div>
+
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
       {/* ====================== THE INTELLIGENCE ENGINE (DECISION STACK) ====================== */}
       <section className="relative bg-white pt-16 lg:pt-20 pb-32 lg:pb-40 overflow-hidden font-sans">
         
